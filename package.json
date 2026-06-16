@@ -1,0 +1,18 @@
+{
+  "name": "rabbitmq-notification",
+  "version": "1.0.0",
+  "description": "Learning RabbitMQ: 1 producer, 2 consumers via fanout exchange",
+  "type": "commonjs",
+  "scripts": {
+    "producer": "node producer.js",
+    "email": "node email-consumer.js",
+    "sms": "node sms-consumer.js",
+    "start": "concurrently -k -n producer,email,sms -c yellow,cyan,magenta \"node producer.js\" \"node email-consumer.js\" \"node sms-consumer.js\""
+  },
+  "dependencies": {
+    "amqplib": "^0.10.4"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
